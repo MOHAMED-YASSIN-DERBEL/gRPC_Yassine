@@ -1,0 +1,11 @@
+Machine électronique pour traiter l'information
+Suite d'opérations pour résoudre un problème
+Ensemble d'instructions exécutables
+Ensemble d'équipements interconnectés
+Machine qui fournit des services
+Machine qui consomme des services
+Règles de communication
+Informations structurées
+Ensemble organisé d'éléments
+Point de communication entre systèmes
+

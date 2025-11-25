@@ -1,0 +1,97 @@
+syntax = "proto3";
+
+option java_package = "com.wordguess.grpc";
+option java_multiple_files = true;
+option java_outer_classname = "WordGuessProto";
+
+package wordguess;
+
+// Service WordGuess
+service WordGuessService {
+  rpc RegisterPlayer(RegisterRequest) returns (RegisterResponse);
+
+  // Récupérer l'état actuel de la matrice (Unary RPC)
+  rpc GetMatrix(MatrixRequest) returns (MatrixResponse);
+
+  // Recevoir les mises à jour du jeu en temps réel (Server Streaming)
+  rpc StreamGameUpdates(StreamRequest) returns (stream GameUpdate);
+
+  // Soumettre une proposition de mot (Unary RPC)
+  rpc SubmitGuess(GuessRequest) returns (GuessResponse);
+
+  // Récupérer les scores actuels (Unary RPC)
+  rpc GetScores(ScoreRequest) returns (ScoreResponse);
+}
+
+// Messages pour RegisterPlayer
+message RegisterRequest {
+  string pseudo = 1;
+}
+
+message RegisterResponse {
+  bool success = 1;
+  string sessionId = 2;
+  string message = 3;
+}
+
+// Messages pour GetMatrix
+message MatrixRequest {
+  string sessionId = 1;
+}
+
+message MatrixResponse {
+  repeated string rows = 1;
+  int32 currentRound = 2;
+}
+
+// Messages pour StreamGameUpdates
+message StreamRequest {
+  string sessionId = 1;
+}
+
+message GameUpdate {
+  UpdateType type = 1;
+  int32 roundNumber = 2;
+  string hint = 3;
+  repeated string matrixRows = 4;
+  string revealedWord = 5;
+  bool wordFound = 6;
+  repeated string winners = 7;
+  repeated PlayerScore finalScores = 8;
+  string message = 9;
+}
+
+enum UpdateType {
+  NEW_ROUND = 0;
+  ROUND_RESULT = 1;
+  GAME_END = 2;
+}
+
+// Messages pour SubmitGuess
+message GuessRequest {
+  string sessionId = 1;
+  int32 roundNumber = 2;
+  string guessedWord = 3;
+}
+
+message GuessResponse {
+  bool correct = 1;
+  string message = 2;
+  int32 currentScore = 3;
+}
+
+// Messages pour GetScores
+message ScoreRequest {
+  string sessionId = 1;
+}
+
+message ScoreResponse {
+  repeated PlayerScore scores = 1;
+}
+
+message PlayerScore {
+  string pseudo = 1;
+  int32 score = 2;
+  int32 rank = 3;
+}
+
